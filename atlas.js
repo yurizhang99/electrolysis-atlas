@@ -73,7 +73,7 @@ function render(){stopSeries();
  $('#palette').innerHTML=['#912d40','#264f86','#395b43'].map((c,j)=>'<button class="swatch" data-act="tone:'+j+'" style="--sw:'+c+'" aria-label="'+pick([['Burgundy','Ink blue','Olive'],['酒红','墨蓝','橄榄绿']])[j]+'"></button>').join('');
  recolor(theme);
  $('#spots').innerHTML=[t('Anode','阳极'),t('Membrane','隔膜'),t('Cathode','阴极')].map((v,j)=>btn('spot:'+j,'','plus','',v).replace('<button','<button style="left:'+([41,50,66][j])+'%;top:'+([40,69,46][j])+'%"')).join('');
- $('#foot').innerHTML='<p>'+t('Source manuscript','稿件来源')+' · '+esc('Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation')+'</p>'+t('Draft data · The cover is an AI-generated illustration. Figures labelled by number are from the supplied manuscript and supplement.','稿件数据待核对 · 封面为 AI 生成示意图。带编号的图均来自所提供的正文和补充材料。');
+ $('#foot').innerHTML='<p>'+t('Source manuscript','稿件来源')+' · '+esc('Asymmetric Electrode Strategy Enables Efficient Hydrogen Evolution and Organic Mineralization in Chloride-Rich Wastewater Electrolysis: Mechanistic Insights and Pilot-Scale Validation')+'</p>'+t('Draft data · The cover is a schematic. Figures labelled by number are from the supplied manuscript and supplement.','稿件数据待核对 · 封面仅作示意。带编号的图均来自所提供的正文和补充材料。');
  [explore,mechanism,pilot,library][page]();sync()
 }
 const colors=['#922e42','#375e88'];
@@ -159,7 +159,7 @@ function figure(id){
 function part(n){
  const labels=pick([['Ti/Ti₄O₇ anode','Nafion 117 membrane','Stainless-steel cathode'],['Ti/Ti₄O₇ 阳极','Nafion 117 隔膜','不锈钢阴极']]);
  const copy=pick([['Organic oxidation proceeds at the anode and through oxidants generated in the chloride-rich electrolyte.','The membrane separates the chambers. Both streams share an external circulation loop, which provides a route for oxidants to reach the cathode in the model.','Hydrogen evolves on the steel surface. The study examines how reducing the cathode area and using a mesh affect resistance and oxidant access.'],['有机物在阳极表面氧化，也可被高氯电解液中生成的氧化物种间接氧化。','隔膜分隔两室。模型中，两侧电解液共用的外部循环回路为氧化物种到达阴极提供了通路。','氢气在钢表面析出。研究考察缩小阴极面积和采用网状结构如何影响电阻与氧化物种向阴极的输运。']]);
- show(labels[n],'<p>'+copy[n]+'</p><p class="copy">'+t('The cover is an AI-generated schematic. See the apparatus below for the experimental geometry.','封面是 AI 生成的示意图。下图为原稿中的实验装置。')+'</p>'+mini('S3'))
+ show(labels[n],'<p>'+copy[n]+'</p><p class="copy">'+t('Figure S3 below shows the experimental setup.','下方图 S3 展示了实验装置。')+'</p>'+mini('S3'))
 }
 function mini(id){return '<button class="fig" data-act="fig:'+id+'" aria-label="'+fid(id)+' · '+figName(id)+'"><img src="'+media(id)+'" alt="'+figName(id)+'">'+ico('expand')+'</button>'}
 function mechanism(){
